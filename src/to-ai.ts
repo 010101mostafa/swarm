@@ -14,7 +14,7 @@ function getArgs(tool:ToolType, prompt:string) {
     case 'pi':
       return [ "--approve", prompt]
     case 'claude':
-      return [prompt]
+      return ["--name", config.taskName, prompt]
     case "opencode":
       return [ prompt ]
   }

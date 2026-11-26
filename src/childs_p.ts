@@ -9,11 +9,11 @@ import { spawnSync } from 'node:child_process';
  */
 export function run(command: string, args: string[], title: string) {
   // 1. Spawn child process inheriting terminal I/O
-   spawnSync(command, args, {
+  console.log(`+ ${command} ${args.join(' ')} as ${title}`); 
+  spawnSync(command, args, {
     argv0:title,
     stdio: 'inherit',
   });
-
   // 3. Immediately terminate current Node process
   process.exit(0);
 }
