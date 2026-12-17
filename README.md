@@ -1,4 +1,4 @@
-# Waves Compiler
+# Swarm
 
 > **Version:** 0.1 (Concept)
 >
@@ -8,9 +8,9 @@
 
 # Overview
 
-**Waves Compiler** is an AI execution architecture that separates **planning** from **execution**.
+**Swarm** is an AI execution architecture that separates **planning** from **execution**.
 
-Instead of allowing an AI agent to continuously think, call tools, think again, and repeat until a task finishes, Waves Compiler introduces a planning system that divides work into **waves**.
+Instead of allowing an AI agent to continuously think, call tools, think again, and repeat until a task finishes, Swarm introduces a planning system that divides work into **waves**.
 
 Each wave has a single goal and is executed by the most appropriate executor.
 
@@ -34,7 +34,7 @@ flowchart LR
 
 The AI remains responsible for every decision throughout execution.
 
-Waves Compiler changes this philosophy.
+Swarm changes this philosophy.
 
 The AI plans.
 
@@ -380,7 +380,7 @@ Planner-->>User: Goal Complete
 
 # Why Waves?
 
-Instead of attempting to solve an entire project in one execution, Waves Compiler continuously adapts.
+Instead of attempting to solve an entire project in one execution, Swarm continuously adapts.
 
 Benefits:
 
@@ -396,7 +396,7 @@ Benefits:
 
 # Comparison
 
-| Traditional Agent | Waves Compiler |
+| Traditional Agent | Swarm |
 |-------------------|----------------|
 | Think after every tool | Think after every wave |
 | Chat is primary memory | Artifacts are primary memory |
@@ -422,7 +422,7 @@ Benefits:
 
 # Vision
 
-Waves Compiler treats AI as a **planner**, not a continuously running controller.
+Swarm treats AI as a **planner**, not a continuously running controller.
 
 Execution is divided into independent waves.
 

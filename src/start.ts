@@ -27,7 +27,7 @@ function configerAi(tool:ToolType):void {
   const taskDir = path.resolve(process.cwd());
   const taskName = path.basename(taskDir);
 
-  console.log(`use ai in cli by Waves Compiler.`);
+  console.log(`use ai in cli by Swarm.`);
   console.log(`task Name : ${taskName}`);
   console.log(`issue directory : ${taskDir}`);
   console.log(`use : ${tool}`);
@@ -54,8 +54,8 @@ function configerAi(tool:ToolType):void {
   if (fs.existsSync(aiDirTarget)) {
     fs.rmSync(aiDirTarget, { recursive: true, force: true });
   }
-  symlinkDirFiles(aiSrc, aiDirTarget);
-  symlinkDirFiles(env, aiDirTarget);
+  // symlinkDirFiles(aiSrc, aiDirTarget);
+  // symlinkDirFiles(env, aiDirTarget);
 }
 
 

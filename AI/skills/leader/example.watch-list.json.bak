@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Mostafa-Agent-11 watch PR 463",
+    "tasks": [23],
+    "script": "scripts/watchPR-23.js",
+    "args": [
+      "contellect/ecm-folderstructure",
+      "463",
+      "Mostafa-Agent-11",
+      "23"
+    ]
+  },
+  {
+    "name": "Jira status Pending",
+    "script": "scripts/watch-jira-pending.js",
+    "args": [
+      "CON",
+      "Pending"
+    ]
+  },
+  {
+    "name": "Mostafa-Agent-13 watch PR 470",
+    "tasks": [34],
+    "script": "skill:character-mode/watch-pr.js",
+    "args": [
+      "contellect/ecm-gateway",
+      "470",
+      "Mostafa-Agent-13",
+      "34"
+    ]
+  }
+]

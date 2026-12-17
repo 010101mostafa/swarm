@@ -6,7 +6,7 @@ import { log, run } from "../cmd-helpers.js";
 const program = new Command();
 program
     .name("ai")
-    .description("use ai in cli by Waves Compiler.")
+    .description("use ai in cli by Swarm.")
     .version(pkg.version)
     .option("--use-pi -p", "use pi as the ai tool")
     .option("--use-claude -c", "use claude as the ai tool")

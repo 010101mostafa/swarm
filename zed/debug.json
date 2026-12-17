@@ -12,7 +12,7 @@
       "run",
       "start"
     ],
-    "cwd": "/home/mostafa/work/Waves-Compiler",
+    "cwd": "/home/mostafa/work/Swarm",
     "runtimeExecutable": "$ZED_CUSTOM_TYPESCRIPT_RUNNER",
     "env": {},
     "runtimeArgs": [

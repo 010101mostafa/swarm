@@ -1,0 +1,9 @@
+{
+  "name": "swarm",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mostafa Safwat"
+  },
+  "description": "Swarm of Claude Characters: leader, character-mode, board, job, scout and the tool skills.",
+  "icon": ".claude-plugin/icon.png"
+}

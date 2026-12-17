@@ -1,0 +1,18 @@
+{
+  "name": "swarm-marketplace",
+  "owner": {
+    "name": "Mostafa Safwat"
+  },
+  "description": "The swarm plugin: a leader and its Characters working tasks from a shared board.",
+  "plugins": [
+    {
+      "name": "swarm",
+      "source": "./",
+      "author": {
+        "name": "Mostafa Safwat"
+      },
+      "description": "Swarm of Claude Characters: leader, character-mode, board, job, scout and the tool skills.",
+      "version": "1.0.0"
+    }
+  ]
+}

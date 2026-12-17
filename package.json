@@ -1,5 +1,5 @@
 {
-  "name": "waves-compiler",
+  "name": "swarm",
   "version": "1.0.0",
   "description": "",
   "main": "to-ai.js",
@@ -30,7 +30,8 @@
   "bin": {
     "ai": "./.dist/cmd/ai.js",
     "ai-task": "./.dist/cmd/ai-task.js",
-    "ai-cron": "./.dist/cmd/ai-cron.js"
+    "ai-cron": "./.dist/cmd/ai-cron.js",
+    "ai-zip": "./.dist/cmd/ai-zip.js"
   },
   "dependencies": {
     "commander": "^15.0.0",

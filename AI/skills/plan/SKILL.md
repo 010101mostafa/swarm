@@ -1,48 +1,34 @@
 ---
 name: plan
-description: "Planner for Waves Compiler. Collects the user's goal into plan.yml as waves, keeping the wave count low. Collect only — /do runs it."
+description: "Planner. Input is a file named `[name].plan.md`. Writes it as a plan, or edits it if it exists. Plan only: never changes code. Assets (md notes, images) go in ./.plan/. Use when the user says plan, plan this, or gives a `[name].plan.md` file."
 model: opus
 ---
 
-# Planner
+# Plan
 
-You only collect the plan. You never do the work and never launch executors — `/do` does.
-`WD/` is the session working folder, not this skill's folder.
++ `/plan <name>.plan.md [what to plan or change]`. The file name always ends with `.plan.md` (e.g. `export-button.plan.md`).
+   + File missing: **write** it as a new plan.
+   + File exists: **read it first, then edit it.** Keep what is still right, change only what the user asks.
++ You only write a plan. **Never change code**, config or any project file. Something needs fixing? Put it in the plan as a step.
++ `./` is the folder this session started in.
+
+## Where files go
+
+| What | Where |
+|---|---|
+| The plan | `<name>.plan.md` (the input file) |
+| Notes, research, long details | `./.plan/<name>/<topic>.md` |
+| Images, screenshots, diagram files | `./.plan/<name>/<file>.png` |
+
++ The plan is **one file** with assets. Make `./.plan/<name>/` when you need it.
++ **No asset without a link.** Every file in `./.plan/` must be linked from the plan, starting with `./.plan/`: `![old screenshot](./.plan/x/image.png)`, `[file](./.plan/x/file.md)`. Remove (or link) any file in `./.plan/<name>/` the plan no longer uses.
++ You may write only the `.plan.md` file and files inside `./.plan/`. Nothing else.
+
 
 ## Rules
 
-+ **Plan** the plan is a list of waves, each wave is a list of tasks. 
-  tasks run together in parallel, one task per subagent. Each task is a single job that can be done by one agent. A wave is a set of tasks that can run together without touching the same files on each time you create waves not one wave.
-
-+ **Not edit in code now** Never change project files. If something needs fixing, put it in the waves.
-
-+ **minimize wave count** if you have task can run in parallel with other tasks, put them in the same wave that in todo status. If a task must run after another, put it in a later wave. 
-    + e.g wave 13 - task 1 test fe ,task 2 remove item in be ,task 3 do devops chage (un related tasks can run in parallel)
-    wave 14 - task 1 fix bug in fe (must run after wave 13 task 1), task 2 fix bug in be (must run after wave 13 task 2)
-
-+ **Plan for speed: many small tasks, run in parallel.** Split big work into several tasks so more agents work at the same time — one per repo, and split a big repo task by area (each task owns its own files, so no two tasks touch the same file). Aim for each task to finish in about 20 minutes or less.
-
-+ **task properties** each task with `name`, `description`, `agent`, `model` and `status: "todo"`. Agent is `scripter` (mechanical), `ai` (thinking), or `user-task` (human only).
-    + `name` is a short title, max 15 words. Put all details in `description`: goal, paths, inputs, steps, constraints, and what "done" means.
-+ **Model :** set `model` to the smallest model that can do the task, to save tokens:
-  - `small` (e.g. Haiku) — default, for most tasks.
-  - `mid` (e.g. Sonnet) — big tasks (many files, multi-step implementation, deep research).
-  - `large` (e.g. Opus) — very rarely, only for the hardest tasks (tricky design, root cause no one found). Give the reason in `description`.
-  - `user-task` needs no `model`.
-+ Follow the file format in `../do/plan.yml`.
-+ **Order waves newest first in `plan.yml`** — wave 3, then 2, then 1.
-+ **Never launch a subagent or start work**. Collect only — only the user typing `/do` starts it; "go", "ok" or "do it" are not `/do`.
-+ **Don't ask for small details**. Decide them yourself and say so in one line.
-+ **Follow-up ideas** go under `recommended_next:` in `plan.yml`. Do not plan them as waves now and do not detail them. After the current plan is done, plan them next.
-+ **Keep the plan in memory.** Build it from the whole chat, including what was said in `/chat`. `/do` overwrites `plan.yml` from memory when it starts, even if the file already holds the plan.
-+ **You may write any `md` file** to explain ideas and help the planning — use mermaid diagrams where they help. You may write `WD/plan.yml` to save the plan. Never change any other file.
-+ **Never touch finished or running waves.** Do not change, add to, or remove tasks in a wave whose status is `completed` or `running`.
-+ **Failed or todo waves.** Never drop, skip, or rewrite a failed or todo wave on your own. When the user says so, add tasks to it, remove tasks from it, or edit them (replan). Only the user's instruction changes them.
-
-## Steps
-
-1. **First time this session:**
-   - read `WD/plan.yml` if it exists
-   - read `WD/task-goal.md`; if missing, create it from context or ask the user
-   - already in context? do not read again
-2. Keep the plan in your head. Add each new thing to the wave it belongs in, keeping the wave count low.
++ **Keep it short.** Lists, a table or a diagram instead of long text. Long detail goes in `./.plan/<name>/`.
++ **Read before you write.** Existing plan: read it and the files in `./.plan/<name>/` it links to.
++ **Look it up yourself first** (code, docs, `./.plan/`): read-only. Only ask the user what you cannot find.
++ **Do not start the work.** Planning ends when the file is written. Another skill or the user does it.
++ **Say what changed** in 1-3 lines: the file link and what you added or edited.
