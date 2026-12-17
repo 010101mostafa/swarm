@@ -16,7 +16,7 @@ function checkFrontMatter(skillDir: string): string | undefined {
     const match = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, "utf8"));
     if (!match) return "no front matter in SKILL.md";
     try {
-        const data = parse(match[1]);
+        const data = parse(match[1]!);
         if (!data?.name || !data?.description) return "front matter needs name and description";
         // claude.ai refuses a description with anything that looks like an XML tag, such as <name>.
         if (/<[^>]*>/.test(String(data.description))) return "description cannot contain XML tags (use [name], not <name>)";
@@ -34,14 +34,15 @@ const icon = path.join(pluginDir, "icon.png");
 const program = new Command();
 program
     .name("ai-zip")
-    .description(" pack every skill of this env (./.claude/skills) into one plugin named swarm: ./swarm.plugin.zip ")
+    .description(" pack the skills of AI/skills and .env4/skills into one plugin named swarm: ./swarm.plugin.zip ")
     .version(pkg.version)
-    .argument("[skills]", "folder of skill folders", ".claude/skills")
     .argument("[output]", "the plugin zip to write", "swarm.plugin.zip")
-    .action((skills: string, output: string) => {
-        const skillsDir = path.resolve(skills);
-        if (!existsSync(skillsDir)) {
-            console.error(`not found: ${skillsDir}`);
+    .option("-s, --skills <dirs...>", "folders of skill folders (the first folder wins when a skill name repeats)", [path.join(root, "AI", "skills"), path.join(root, ".env4", "skills")])
+    .action((output: string, options: { skills: string[] }) => {
+        const skillsDirs = options.skills.map(dir => path.resolve(dir));
+        const missing = skillsDirs.find(dir => !existsSync(dir));
+        if (missing) {
+            console.error(`not found: ${missing}`);
             process.exitCode = 1;
             return;
         }
@@ -62,9 +63,10 @@ program
 
         let failed = 0;
         let added = 0;
-        for (const skill of readdirSync(skillsDir)) {
-            const source = path.join(skillsDir, skill);
-            if (!statSync(source).isDirectory()) continue;
+        const seen = new Set<string>();
+        for (const [skill, source] of skillsDirs.flatMap(dir => readdirSync(dir).map(name => [name, path.join(dir, name)] as const))) {
+            if (!statSync(source).isDirectory() || seen.has(skill)) continue;
+            seen.add(skill);
             const problem = checkFrontMatter(source);
             if (problem) {
                 console.error(`skipped ${skill}: ${problem}`);

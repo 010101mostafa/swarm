@@ -7,7 +7,7 @@
     "start": "npm run build && npm link",
     "build": "tsc ",
     "pkg": "npx tsdown ",
-    "postpkg": "npm link"
+    "postpkg": "npm link --force"
   },
   "exports": {
     ".": {

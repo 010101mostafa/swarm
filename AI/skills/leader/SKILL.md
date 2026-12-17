@@ -66,13 +66,13 @@ Rows live in 3 tables of `swarm.md`: **Active**, **Waiting**, **Inactive**. Acti
 
 ## Start a run
 
-+ **Session type:** read the job's `session_type`. `pc` → start the Character as a Claude session on a PC (the rules below). `cloud` → start it as a Claude cloud session: no PC, no memory check, Env column = the cloud environment's name. Claude decides the exact command.
++ **Session type:** read the job's `session_type`. `pc` → start the Character as a Claude session on a PC (the rules below). `cloud` → start it as a Claude cloud session: no PC, no memory check, Env column = the cloud environment's name as Claude shows it (e.g. `my-env`). Claude decides the exact command.
 + **Leader in the cloud, `pc` Character to start:** a cloud leader cannot open a session on a PC. Ask the user once to open the PC and run:
   ```
   cd ~/workspace && claude remote-control
   ```
-  That PC then shows up in `list_environments` as a bridge (e.g. `Mostafa-Safwat:workspace:abe8`). Until it does, the task stays free: say so under **Needs you**, never start the Character in the cloud instead.
-+ **Env** = where a Character runs. Call `list_environments` to see them before you start one: each PC that runs `claude remote-control` is one, named `<user>:<folder>:<id>`, e.g. `Mostafa-Safwat:workspace:abe8`, and each cloud environment (e.g. `my-env`). Pick one that fits the job's `session_type` (`pc` → a PC env, `cloud` → a cloud env) and write its name in **Env**. No env fits: ask the user to open one (see above), never guess.
+  That PC then shows up in `list_environments` as an env (e.g. `workspace.Mostafa-Safwat`). Until it does, the task stays free: say so under **Needs you**, never start the Character in the cloud instead.
++ **Env** = where a Character runs. Call `list_environments` to see them before you start one: each PC that runs `claude remote-control` is one (e.g. `workspace.Mostafa-Safwat`, `<folder>.<PC name>`), and each cloud environment is one (e.g. `my-env`). Pick one that fits the job's `session_type` (`pc` → a PC env, `cloud` → a cloud env). Write its name in **Env** exactly like that: never the `<PC name>:<folder>:<id>` form. No env fits: ask the user to open one (see above), never guess.
 + **One task, one PC.** Each `pc` Character runs on one PC, chosen when you start it, and keeps its task there. Record it in its row (the **Env** column in `swarm.md`). Never move a running task to another PC: if the PC is down, end the Character and start a new one on a PC that is up.
 + **Machine first** (only `pc` Characters; `cloud` ones have no `needMemory` and skip this). Count only Characters with a running process (**Waiting** ones have none, so they use no memory and do not count toward **Max Active**). Start a Character only if `available` memory ≥ the job's `needMemory` + 2 GB (`free -m`), 5-min load (`uptime`) < 80% of `nproc`, and the job is under its **Max Active**. Else say why.
 + **Machine full: share the room** (`pc` only). Places = `available` memory ÷ (`needMemory` + 2 GB). Give every job with work at least 1 place, split the rest by need. Waiting Characters use no memory and are not counted. Stop the newest running Characters first. Start nothing more and say why.
